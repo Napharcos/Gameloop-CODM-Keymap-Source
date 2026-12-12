@@ -1185,7 +1185,7 @@
           <SwitchOperation
               Description="Fire HawkX3"
               EnableSwitch="SetUp"
-              DisableSwitch="InSetUp|BreastPatting|ReturnSetUp|Knife2|Diamond1|Diamond2|Diamond3|Diamond4|HangUp|WatchTeammates|Cartoon|Email"
+              DisableSwitch="InSetUp|ReturnSetUp|Knife2|BreastPatting|Diamond1|Diamond2|Diamond3|Diamond4|SelectFireMode|HangUp|YellowM|Hand|WatchTeammates|Cartoon|Transformation|Shop4|Email"
               Point_X="0.060937" Point_Y="0.519444"
               HideTips="1"
           />
