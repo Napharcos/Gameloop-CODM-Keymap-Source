@@ -2213,7 +2213,7 @@
           <SwitchOperation
               Description="Armor"
               EnableSwitch="SetUp"
-              DisableSwitch="MapOpenFlag|InSetUp|SkillX|ReturnSetUp|Email"
+              DisableSwitch="Whistle|PickupDown|PacketLeft|ClickPickupDown|ByCar|GetIntoCar|SkillCircle|Parachute1|MapOpenFlag|InSetUp|SkillX|ReturnSetUp|Email"
               Point_X="0.350656" Point_Y="0.868111"
           />
         </KeyMappingEx>
