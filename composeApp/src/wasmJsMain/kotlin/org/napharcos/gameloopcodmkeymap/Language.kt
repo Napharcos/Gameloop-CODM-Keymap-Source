@@ -158,7 +158,7 @@ fun LanguageElement(
                 alignment = Alignment.TopStart,
                 onDismissRequest = { isExpanded = false },
                 properties = PopupProperties(focusable = true),
-                offset = IntOffset(x = (-with(density) { Padding.small.toPx().toInt() }), y = position.y + position.y + 12)
+                offset = IntOffset(x = (-with(density) { Padding.small.toPx().toInt() }), y = position.y + 12)
             ) {
                 Column(
                     modifier = Modifier

@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.onClick
 import androidx.compose.foundation.rememberScrollState
@@ -75,21 +76,21 @@ import kotlin.js.Promise
 
 @Composable
 fun MainScreen(
+    modifier: Modifier = Modifier,
     uiState: UiState,
     viewModel: ViewModel
 ) {
     Box(
-        modifier = Modifier
+        modifier = modifier
             .width(672.dp)
-            .padding(Padding.medium),
+            .padding(horizontal = Padding.medium)
+            .padding(bottom = Padding.medium),
         contentAlignment = Alignment.Center
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
         ) {
-            Title()
-
             TopElements(
                 uiState = uiState,
                 viewModel = viewModel
@@ -162,10 +163,10 @@ fun SelectableElements(
             text = stringResource(Res.string.br_armor_text),
             checked = uiState.brArmorButton
         ) { viewModel.switchArmorButton(!uiState.brArmorButton) }
-        SelectableCardElement(
-            text = stringResource(Res.string.buy_station),
-            checked = uiState.separateBuyStationBR
-        ) { viewModel.switchBuyStationButton(!uiState.separateBuyStationBR) }
+//        SelectableCardElement(
+//            text = stringResource(Res.string.buy_station),
+//            checked = uiState.separateBuyStationBR
+//        ) { viewModel.switchBuyStationButton(!uiState.separateBuyStationBR) }
     } else if (uiState.selectedTopElement == Mod.DMZ) {
         SelectableCardElement(
             text = stringResource(Res.string.buy_station),
@@ -260,14 +261,13 @@ fun RadioCardElement(
             verticalAlignment = Alignment.CenterVertically
         ) {
             ScreenRatio.entries.forEach {
-                if (it == ScreenRatio.R_16_9)
-                    SelectableRadioButton(
-                        text = it.displayName,
-                        selected = uiState.screenRatio == it,
-                        onClick = {
-                            viewModel.changeScreenRatio(it)
-                        }
-                    )
+                SelectableRadioButton(
+                    text = it.displayName,
+                    selected = uiState.screenRatio == it,
+                    onClick = {
+                        viewModel.changeScreenRatio(it)
+                    }
+                )
             }
             Spacer(modifier = Modifier.width(1.dp))
             Spacer(modifier = Modifier.width(1.dp))
@@ -291,16 +291,13 @@ fun SelectableRadioButton(
             selected = selected,
             onClick = onClick
         )
-        SelectionContainer(
+        Text(
+            text = text,
+            style = MaterialTheme.typography.bodyLarge.copy(
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            ),
             modifier = Modifier.onClick(onClick = onClick)
-        ) {
-            Text(
-                text = text,
-                style = MaterialTheme.typography.bodyLarge.copy(
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            )
-        }
+        )
     }
 }
 
@@ -501,9 +498,10 @@ fun DownloadButton(
                     mod = mod,
                     ratio = uiState.screenRatio,
                     brArmor = mod == Mod.BR && uiState.brArmorButton,
-                    buyStation = (mod == Mod.BR && uiState.separateBuyStationBR) || (mod == Mod.DMZ && uiState.separateBuyStationDMZ)
+                    buyStation = mod == Mod.DMZ && uiState.separateBuyStationDMZ
                 )
                 logDownloadEvent(uiState.selectedTopElement)
+                viewModel.showSupportDialog(true)
             },
             colors = ButtonDefaults.buttonColors().copy(
                 containerColor = greenButton,
@@ -635,28 +633,6 @@ fun TopElement(
             style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.padding(Padding.small)
         )
-    }
-}
-
-@Composable
-fun Title() {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(
-                top = Padding.large,
-                bottom = Padding.large,
-            ),
-        contentAlignment = Alignment.Center
-    ) {
-        SelectionContainer {
-            Text(
-                text = stringResource(Res.string.app_name),
-                style = MaterialTheme.typography.headlineMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            )
-        }
     }
 }
 

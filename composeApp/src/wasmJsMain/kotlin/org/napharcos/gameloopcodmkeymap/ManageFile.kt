@@ -9,9 +9,13 @@ import org.w3c.files.BlobPropertyBag
 
 @OptIn(ExperimentalWasmJsInterop::class)
 object ManageFile {
-    private lateinit var defaultMPText: String
-    private lateinit var defaultBRText: String
-    private lateinit var defaultDMZText: String
+    private lateinit var defaultMPText_16_9: String
+    private lateinit var defaultBRText_16_9: String
+    private lateinit var defaultDMZText_16_9: String
+
+    private lateinit var defaultMPText_16_10: String
+    private lateinit var defaultBRText_16_10: String
+    private lateinit var defaultDMZText_16_10: String
     
     private const val SIMPLE_END = """</KeyMapping>"""
     private const val WHEEL_END = """</KeyMappingEx>"""
@@ -31,12 +35,6 @@ object ManageFile {
             description = "Mark",
             simpleStart = $$"""<KeyMapping ItemName="$xName"""",
             wheelStart = $$"""<KeyMappingEx ItemName="$xName""""
-        ),
-        RemoveButtonData(
-            id = capsKey,
-            description = "Scorestreaks",
-            simpleStart = $$"""<KeyMapping ItemName="$capsName"""",
-            wheelStart = $$"""<KeyMappingEx ItemName="$capsName""""
         ),
         RemoveButtonData(
             id = key3,
@@ -64,23 +62,21 @@ object ManageFile {
             description = "Armor",
             simpleStart = $$"""<KeyMapping ItemName="$hName"""",
             wheelStart = $$"""<KeyMappingEx ItemName="$hName""""
-        ),
-        RemoveButtonData(
-            id = jKey,
-            description = "Scorestreaks",
-            simpleStart = $$"""<KeyMapping ItemName="$jName"""",
-            wheelStart = $$"""<KeyMappingEx ItemName="$jName""""
         )
     )
 
     suspend fun initTexts() {
-        defaultMPText = Res.readBytes("files/mp-default.xml").decodeToString()
-        defaultBRText = Res.readBytes("files/br-default.xml").decodeToString()
-        defaultDMZText = Res.readBytes("files/dmz-default.xml").decodeToString()
+        defaultMPText_16_9 = Res.readBytes("files/mp-default_16_9.xml").decodeToString()
+        defaultBRText_16_9 = Res.readBytes("files/br-default_16_9.xml").decodeToString()
+        defaultDMZText_16_9 = Res.readBytes("files/dmz-default_16_9.xml").decodeToString()
+
+        defaultMPText_16_10 = Res.readBytes("files/mp-default_16_10.xml").decodeToString()
+        defaultBRText_16_10 = Res.readBytes("files/br-default_16_10.xml").decodeToString()
+        defaultDMZText_16_10 = Res.readBytes("files/dmz-default_16_10.xml").decodeToString()
     }
 
     fun downloadFile(replaceFire: Boolean, mod: Mod, ratio: ScreenRatio, removeArmor: Boolean, removeBuyStation: Boolean) {
-        val text = createCodmText(replaceFire, mod, removeArmor, removeBuyStation)
+        val text = createCodmText(ratio, replaceFire, mod, removeArmor, removeBuyStation)
         @Suppress("RedundantNullableReturnType")
         val content: JsAny? = text.toJsString()
         val blob = Blob(arrayOf(content).toJsArray(), BlobPropertyBag(type = "text/plain"))
@@ -94,30 +90,30 @@ object ManageFile {
         URL.revokeObjectURL(url)
     }
 
-    private fun createCodmText(replaceFire: Boolean, mod: Mod, removeArmor: Boolean, removeBuyStation: Boolean): String {
-        var editedCodmText = when (mod) {
-            Mod.MP -> defaultMPText
-            Mod.BR -> defaultBRText
-            Mod.DMZ -> defaultDMZText
+    private fun createCodmText(ratio: ScreenRatio, replaceFire: Boolean, mod: Mod, removeArmor: Boolean, applyBuyStation: Boolean): String {
+        var editedCODMText = when (mod) {
+            Mod.MP -> if (ratio == ScreenRatio.R_16_10) defaultMPText_16_10 else defaultMPText_16_9
+            Mod.BR -> if (ratio == ScreenRatio.R_16_10) defaultBRText_16_10 else defaultBRText_16_9
+            Mod.DMZ -> if (ratio == ScreenRatio.R_16_10) defaultDMZText_16_10 else defaultDMZText_16_9
         }
         
-        editedCodmText = editedCodmText.removeDuplicateButtons(mod)
+        editedCODMText = editedCODMText.removeDuplicateButtons(mod)
 
-        if (!removeBuyStation)
-            editedCodmText = removeBuyStationButton(editedCodmText)
+        if (!applyBuyStation)
+            editedCODMText = removeBuyStationButton(editedCODMText)
 
         if (!removeArmor)
-            editedCodmText = removeArmorButton(editedCodmText)
+            editedCODMText = removeArmorButton(editedCODMText)
 
-        editedCodmText = applyMode(
-            baseText = editedCodmText,
+        editedCODMText = applyMode(
+            baseText = editedCODMText,
             keys = mod.getKeys()
         )
 
         if (replaceFire && mod != Mod.DMZ)
-            editedCodmText = replaceFire(editedCodmText)
+            editedCODMText = replaceFire(editedCODMText)
 
-        return editedCodmText
+        return editedCODMText
     }
 
     private fun applyMode(

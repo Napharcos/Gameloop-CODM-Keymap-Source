@@ -35,3 +35,36 @@ aboutLibraries {
         outputFile = file("src/commonMain/composeResources/files/aboutlibraries.json")
     }
 }
+
+val updateLoaderSize by tasks.registering {
+    val distDir = layout.buildDirectory.dir("dist/wasmJs/productionExecutable")
+
+    doLast {
+        val dist = distDir.get().asFile
+        val xmlName = Regex("(mp|br|dmz)-default_16_(9|10)\\.xml")
+
+        val total = dist.walkTopDown()
+            .filter { it.isFile }
+            .filter { file ->
+                file.extension == "wasm" ||
+                        xmlName.matches(file.name) ||
+                        (file.parentFile.name == "font" && file.name.startsWith("Josefin", ignoreCase = true))
+            }
+            .sumOf { it.length() }
+
+        val index = dist.resolve("index.html")
+        val html = index.readText()
+        val pattern = Regex("const TOTAL = [0-9_]+;")
+
+        check(pattern.containsMatchIn(html)) {
+            "Line 'const TOTAL = ...;' not found here: $index"
+        }
+
+        index.writeText(pattern.replace(html, "const TOTAL = $total;"))
+        logger.lifecycle("Loader size: $total byte")
+    }
+}
+
+tasks.matching { it.name == "wasmJsBrowserDistribution" }.configureEach {
+    finalizedBy(updateLoaderSize)
+}

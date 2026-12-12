@@ -9,5 +9,7 @@ data class UiState(
     val separateBuyStationDMZ: Boolean,
     val showingLibraries: Boolean = false,
     val showingLicense: Boolean = false,
-    val showCopied: Boolean = false
+    val showCopied: Boolean = false,
+    val showKofiPanel: Boolean = false,
+    val showSupportDialog: Boolean = false
 )

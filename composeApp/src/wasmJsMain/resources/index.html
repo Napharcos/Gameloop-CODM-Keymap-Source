@@ -37,8 +37,44 @@
 <body>
 <div id="html_loading" class="html_loading">
     <div class="spinner"></div>
-    <div class="loading-text">Loading<span class="dots"></span></div>
+    <div class="loading-text">Loading <span id="progress">0%</span></div>
 </div>
+
+<script>
+    (() => {
+        const TOTAL = 14_031_795;
+        let loaded = 0;
+
+        const label = document.getElementById("progress");
+        const originalFetch = window.fetch;
+
+        window.fetch = async (...args) => {
+            const response = await originalFetch(...args);
+
+            const path = response.ok ? new URL(response.url).pathname : "";
+            const counted = path.endsWith(".wasm") || path.includes("/composeResources/");
+
+            if (!response.body || !counted) {
+                return response;
+            }
+
+            const counter = new TransformStream({
+                transform(chunk, controller) {
+                    loaded += chunk.byteLength;
+                    const percent = Math.min(99, Math.floor(loaded / TOTAL * 100));
+                    label.textContent = percent + "%";
+                    controller.enqueue(chunk);
+                }
+            });
+
+            return new Response(response.body.pipeThrough(counter), {
+                status: response.status,
+                statusText: response.statusText,
+                headers: response.headers
+            });
+        };
+    })();
+</script>
 
 <script type="application/javascript" src="composeApp.js"></script>
 </body>

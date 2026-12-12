@@ -35,10 +35,10 @@
     <string name="br_spacekey">Ugrás/Fék/Drón fel</string>
     <string name="br_key1">Váltás 1-es fegyverre</string>
     <string name="br_key2">Váltás 2-es fegyverre</string>
-    <string name="br_keyb">Tüzelési mód módosítása/RC-XD és bomb drón robbantása</string>
+    <string name="br_keyb">Feléleszt/Tüzelési mód módosítása/RC-XD és bomb drón robbantása</string>
     <string name="br_keyc">Guggolás/Csúszás/Fekvés(ha nincs tiltva a beállításoknál)/Hely csere autóban/Le úszás</string>
     <string name="br_keye">Képesség/Rakéta hárítás/Le billentés (motor)</string>
-    <string name="br_keyf">Feléleszt/Mégse gránát/Be-ki szállás autóból/Ajtók/Elem felvétele/Ejtőernyő/Kábel/Stb.</string>
+    <string name="br_keyf">Mégse gránát/Be-ki szállás autóból/Ajtók/Elem felvétele/Ejtőernyő/Kábel/Stb.</string>
     <string name="br_keyh">Elem felvétele/Lift</string>
     <string name="br_keym">Térkép</string>
     <string name="br_keyq">Hódeszka/Fel billentés (motor)/Shield Turret</string>
@@ -102,6 +102,9 @@
     <string name="dmz">DMZ</string>
 
     <string name="mp_change_log">
+        <b>2026.12.12:</b>
+        &#160;&#160;&#160;&#160;- Billentyűkiosztás elkészítve 16:10-es képarányhoz.
+
         <b>2026.11.12:</b>
         &#160;&#160;&#160;&#160;- Frissítve a legújabb CODM verzióhoz.
         &#160;&#160;&#160;&#160;- Kivégzés, nuclear, airdrop, létra javítva.
@@ -131,6 +134,13 @@
     </string>
 
     <string name="br_change_log">
+        <b>2026.12.12:</b>
+        &#160;&#160;&#160;&#160;- Ejtőernyő megszakítása hozzáadva a csúszás gombjához.
+        &#160;&#160;&#160;&#160;- Csapattárs felélesztés hozzáadva az RC-XD robbantó gombjához.
+        &#160;&#160;&#160;&#160;- Különálló buy station gomb eltávolítva, mivel ugyanazon a helyen található, mint az új, csapattárs felélesztés gomb.
+        &#160;&#160;&#160;&#160;- Helikopter vásárlásnál az eltűnő gomb javítva.
+        &#160;&#160;&#160;&#160;- Billentyűkiosztás elkészítve 16:10-es képarányhoz.
+
         <b>2026.11.12:</b>
         &#160;&#160;&#160;&#160;- Frissítve a legújabb CODM verzióhoz.
         &#160;&#160;&#160;&#160;- Gomb hozzáadva a hódeszkához és kivégzéshez.
@@ -195,6 +205,9 @@
     </string>
 
     <string name="dmz_change_log">
+        <b>2026.12.12:</b>
+        &#160;&#160;&#160;&#160;- Billentyűkiosztás elkészítve 16:10-es képarányhoz.
+        
         <b>2026.11.12:</b>
         &#160;&#160;&#160;&#160;- Frissítve a legújabb CODM verzióhoz.
         &#160;&#160;&#160;&#160;- Drón frissítések:
@@ -243,6 +256,9 @@
     <string name="libraries">Könyvtárakról</string>
     <string name="source">Forráskód</string>
     <string name="copyright">Copyright © 2025-2026 Napharcos</string>
+    <string name="support">Támogatás</string>
+    <string name="close">Bezárás</string>
+    <string name="support_description">Ha hasznosnak találod a konfigurációt, kérlek, támogasd a munkámat!\nMinden seasonban sok időt fordítok a konfiguráció javítására és tesztelésére.\nA támogatás segít, hogy a konfiguráció továbbra is naprakész legyen.\nKöszönöm, hogy hozzájárulsz a folyamatos fejlesztéshez!</string>
 
     <string name="language">Nyelv</string>
 

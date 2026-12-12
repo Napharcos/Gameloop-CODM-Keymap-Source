@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import org.w3c.dom.set
 import org.w3c.dom.get
+import kotlin.time.Clock
 
 class ViewModel : ViewModel() {
 
@@ -21,12 +22,28 @@ class ViewModel : ViewModel() {
             brArmorButton = initSeparateArmor().also {
                 if (it) addArmorKey()
             },
-            separateBuyStationBR = initSeparateBuyStation(Mod.BR).also { if (it) addBuyStationKey(Mod.BR) },
+            separateBuyStationBR = false,
             separateBuyStationDMZ = initSeparateBuyStation(Mod.DMZ).also { if (it) addBuyStationKey(Mod.DMZ) }
         )
     )
 
     val uiState = _uiState.asStateFlow()
+
+    fun showKofiPanel(showing: Boolean) {
+        _uiState.update { it.copy(showKofiPanel = showing) }
+    }
+
+    fun showSupportDialog(showing: Boolean) {
+        val currentTime = Clock.System.now().toEpochMilliseconds()
+        if (showing) {
+            val savedTime = window.localStorage["showSupportDialogTimer"]?.toLongOrNull()
+
+            if (savedTime == null || savedTime + ONE_MONTH < currentTime) {
+                _uiState.update { it.copy(showSupportDialog = true) }
+                window.localStorage["showSupportDialogTimer"] = currentTime.toString()
+            }
+        } else _uiState.update { it.copy(showSupportDialog = false) }
+    }
 
     fun showCopied(showing: Boolean) {
         _uiState.update {
@@ -265,4 +282,8 @@ class ViewModel : ViewModel() {
 
     fun onDownloadClick(replaceFire: Boolean, mod: Mod, ratio: ScreenRatio, brArmor: Boolean, buyStation: Boolean) =
         ManageFile.downloadFile(replaceFire, mod, ratio, brArmor, buyStation)
+
+    companion object {
+        private const val ONE_MONTH = 2_592_000_000
+    }
 }

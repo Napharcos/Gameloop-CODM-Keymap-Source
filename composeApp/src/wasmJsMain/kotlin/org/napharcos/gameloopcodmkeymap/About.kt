@@ -21,7 +21,7 @@ import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.napharcos.gameloopcodmkeymap.theme.Padding
 
 @Composable
-fun About() {
+fun About(modifier: Modifier = Modifier) {
     var libraries by remember { mutableStateOf<LibrariesResponse?>(null) }
 
     LaunchedEffect(Unit) {
@@ -29,9 +29,9 @@ fun About() {
     }
 
     Box(
-        modifier = Modifier
+        modifier = modifier
             .width(672.dp)
-            .padding(Padding.medium),
+            .padding(Padding.small),
         contentAlignment = Alignment.Center
     ) {
         Column(

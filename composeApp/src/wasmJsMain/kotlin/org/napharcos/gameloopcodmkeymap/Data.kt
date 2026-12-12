@@ -75,7 +75,7 @@ val brKeys = mutableStateListOf(
     KeyData(key7, Res.string.br_key7, "7", 55, loadBrKey(key7) ?: "7", loadBrKeyCode(key7) ?: 55),
     KeyData(key8, Res.string.br_key8, "8", 56, loadBrKey(key8) ?: "8", loadBrKeyCode(key8) ?: 56),
     KeyData(gKey, Res.string.br_keyg, "G", 71, loadBrKey(gKey) ?: "G", loadBrKeyCode(gKey) ?: 71),
-    KeyData(capsKey, Res.string.br_keycaps, "Caps", 20, loadBrKey(capsKey) ?: "Caps", loadBrKeyCode(capsKey) ?: 20, true, loadWheel(Mod.BR, capsKey)),
+    KeyData(capsKey, Res.string.br_keycaps, "Caps", 20, loadBrKey(capsKey) ?: "Caps", loadBrKeyCode(capsKey) ?: 20),
     KeyData(key3, Res.string.br_key3, "3", 51, loadBrKey(key3) ?: "3", loadBrKeyCode(key3) ?: 51, true, loadWheel(Mod.BR, key3)),
     KeyData(f2Key, Res.string.br_keyf2, "F2", 113, loadBrKey(f2Key) ?: "F2", loadBrKeyCode(f2Key) ?: 113),
     KeyData(f3Key, Res.string.br_keyf3, "F3", 114, loadBrKey(f3Key) ?: "F3", loadBrKeyCode(f3Key) ?: 114)
@@ -93,7 +93,7 @@ val dmzKeys = mutableStateListOf(
     KeyData(eKey, Res.string.dmz_keye, "E", 69, loadDmzKey(eKey) ?: "E", loadDmzKeyCode(eKey) ?: 69),
     KeyData(fKey, Res.string.dmz_keyf, "F", 70, loadDmzKey(fKey) ?: "F", loadDmzKeyCode(fKey) ?: 70),
     KeyData(hKey, Res.string.dmz_keyh, "H", 72, loadDmzKey(hKey) ?: "H", loadDmzKeyCode(hKey) ?: 72, true, loadWheel(Mod.DMZ, hKey)),
-    KeyData(jKey, Res.string.dmz_keyj, "J", 74, loadDmzKey(jKey) ?: "J", loadDmzKeyCode(jKey) ?: 74, true, loadWheel(Mod.DMZ, jKey)),
+    KeyData(jKey, Res.string.dmz_keyj, "J", 74, loadDmzKey(jKey) ?: "J", loadDmzKeyCode(jKey) ?: 74),
     KeyData(gKey, Res.string.dmz_keyg, "G", 71, loadDmzKey(gKey) ?: "G", loadDmzKeyCode(gKey) ?: 71),
     KeyData(qKey, Res.string.dmz_keyq, "Q", 81, loadDmzKey(qKey) ?: "Q", loadDmzKeyCode(qKey) ?: 81),
     KeyData(escKey, Res.string.dmz_esckey, "ESC", 27, loadDmzKey(escKey) ?: "ESC", loadDmzKeyCode(escKey) ?: 27),
