@@ -577,7 +577,13 @@
               Description="Armor"
               EnableSwitch="Parmor"
               DisableSwitch="InSetUp|ReturnSetUp|Email"
-              Point_X="0.347656" Point_Y="0.861111"
+              Point_X="0.350656" Point_Y="0.868111"
+          />
+          <SwitchOperation
+              Description="Armor"
+              EnableSwitch="SetUp"
+              DisableSwitch="MapOpenFlag|InSetUp|SkillX|ReturnSetUp|Email"
+              Point_X="0.350656" Point_Y="0.868111"
           />
         </KeyMapping>
 
@@ -2189,7 +2195,7 @@
               Description="Armor"
               EnableSwitch="Parmor"
               DisableSwitch="InSetUp|ReturnSetUp"
-              Point_X="0.347656" Point_Y="0.861111"
+              Point_X="0.350656" Point_Y="0.868111"
               TexturePosition="Parmor"
           />
           <SwitchOperation
@@ -2203,6 +2209,12 @@
               EnableSwitch="Hammer"
               DisableSwitch="MapOpenFlag|InSetUp|SkillX"
               TexturePosition="Hammer"
+          />
+          <SwitchOperation
+              Description="Armor"
+              EnableSwitch="SetUp"
+              DisableSwitch="MapOpenFlag|InSetUp|SkillX|ReturnSetUp|Email"
+              Point_X="0.350656" Point_Y="0.868111"
           />
         </KeyMappingEx>
 
